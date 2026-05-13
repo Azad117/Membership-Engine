@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade Plan - Membership Engine</title>
+    <!-- True Global Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Inner Layout Styles -->
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+        }
+
+        .plan-card {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .plan-card.highlight {
+            border: 2px solid #007bff;
+            box-shadow: 0 8px 16px rgba(0, 123, 255, 0.1);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #007bff;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1.5rem 0;
+            color: #212529;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #6c757d;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #495057;
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-wrapper">
+
+        <!-- Classic Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                MemberEngine
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="premium-articles.html">Articles</a>
+                <a href="support-portal.html">Support</a>
+                <a href="mentorship.html">Mentorship</a>
+                <a href="#" class="active">Upgrade Plan</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn-block btn-sm-secondary">Log Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="top-navbar">
+                <div></div> <!-- Spacer -->
+                <div class="user-profile-badge">
+                    <span>User:</span> <strong id="userNameLabel">Loading...</strong>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <h2 class="page-title" style="text-align: center; margin-bottom: 0.5rem; border: none;">Choose Your
+                    Power Level</h2>
+                <p style="text-align: center; color: #6c757d; margin-bottom: 3rem;">Unlock the real features you need to
+                    scale.</p>
+
+                <div class="pricing-grid" style="margin: 0 auto;">
+
+                    <!-- Starter Plan -->
+                    <div class="plan-card">
+                        <h3 style="color:#212529;">Starter Plan</h3>
+                        <div class="price">$0<span>/month</span></div>
+                        <ul class="plan-features">
+                            <li>✔️ Community Access</li>
+                            <li>✔️ Basic Profile View</li>
+                            <li style="color:#adb5bd;">❌ Premium Flowcharts</li>
+                            <li style="color:#adb5bd;">❌ Priority Code Reviews</li>
+                        </ul>
+                        <button id="freeBtn" class="btn-block btn-sm-secondary" style="padding:12px;"
+                            onclick="downgrade('FREE')">Downgrade / Renew</button>
+                    </div>
+
+                    <!-- Premium Plan -->
+                    <div class="plan-card highlight">
+                        <div class="popular-badge">Most Popular</div>
+                        <h3 style="color:#212529;">Premium</h3>
+                        <div class="price">$29<span>/month</span></div>
+                        <ul class="plan-features">
+                            <li>✔️ All Starter Features</li>
+                            <li>✔️ Premium Flowcharts</li>
+                            <li>✔️ Priority Code Reviews</li>
+                            <li style="color:#adb5bd;">❌ 1-on-1 Mentorship</li>
+                        </ul>
+                        <button id="premiumBtn" class="btn-block btn-sm-primary" style="padding:12px;"
+                            onclick="upgrade('PREMIUM')">Upgrade to Premium</button>
+                    </div>
+
+                    <!-- Enterprise Plan -->
+                    <div class="plan-card">
+                        <h3 style="color:#212529;">Enterprise</h3>
+                        <div class="price">$99<span>/month</span></div>
+                        <ul class="plan-features">
+                            <li>✔️ All Premium Features</li>
+                            <li>✔️ 1-on-1 Mentorship</li>
+                            <li>✔️ 24/7 Phone Support</li>
+                            <li>✔️ Custom Integrations</li>
+                        </ul>
+                        <button id="enterpriseBtn" class="btn-block btn-sm-secondary" style="padding:12px; background-color: #212529;"
+                            onclick="upgrade('ENTERPRISE')">Contact Sales</button>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof loadUpgradePage === 'function') {
+                loadUpgradePage();
+            }
+            if (typeof loadUserInfo === 'function') {
+                loadUserInfo();
+            }
+        });
+    </script>
+</body>
+
+</html>

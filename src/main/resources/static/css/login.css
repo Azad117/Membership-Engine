@@ -1,0 +1,403 @@
+/* ---------- GLOBAL RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 20%, #6366f1, #0f172a 60%);
+}
+
+/* ---------- ANIMATED BACKGROUND LAYERS ---------- */
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(147,51,234,0.4), transparent 70%);
+    top: -150px;
+    right: -150px;
+    animation: float 6s ease-in-out infinite;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(79,70,229,0.4), transparent 70%);
+    bottom: -120px;
+    left: -120px;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(25px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ---------- LOGIN CARD ---------- */
+
+.login-container {
+    position: relative;
+    width: 380px;
+    padding: 45px 40px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow:
+            0 15px 40px rgba(0,0,0,0.5),
+            inset 0 0 30px rgba(255,255,255,0.05);
+    color: white;
+    z-index: 10;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.login-container:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+            0 25px 60px rgba(0,0,0,0.6),
+            inset 0 0 40px rgba(255,255,255,0.08);
+}
+
+/* ---------- HEADING ---------- */
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* ---------- INPUT FIELDS ---------- */
+
+.login-container input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.login-container input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.login-container input:focus {
+    border: 1px solid #6366f1;
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 0 10px rgba(99,102,241,0.6);
+}
+
+/* ---------- BUTTON ---------- */
+
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #6366f1, #9333ea);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(99,102,241,0.5);
+}
+
+.login-container button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(147,51,234,0.6);
+}
+
+/* ---------- ERROR TEXT ---------- */
+
+#error {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #f87171;
+    text-align: center;
+}/* ---------- GLOBAL RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 20%, #6366f1, #0f172a 60%);
+}
+
+/* ---------- ANIMATED BACKGROUND LAYERS ---------- */
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(147,51,234,0.4), transparent 70%);
+    top: -150px;
+    right: -150px;
+    animation: float 6s ease-in-out infinite;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(79,70,229,0.4), transparent 70%);
+    bottom: -120px;
+    left: -120px;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(25px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ---------- LOGIN CARD ---------- */
+
+.login-container {
+    position: relative;
+    width: 380px;
+    padding: 45px 40px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow:
+            0 15px 40px rgba(0,0,0,0.5),
+            inset 0 0 30px rgba(255,255,255,0.05);
+    color: white;
+    z-index: 10;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.login-container:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+            0 25px 60px rgba(0,0,0,0.6),
+            inset 0 0 40px rgba(255,255,255,0.08);
+}
+
+/* ---------- HEADING ---------- */
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* ---------- INPUT FIELDS ---------- */
+
+.login-container input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.login-container input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.login-container input:focus {
+    border: 1px solid #6366f1;
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 0 10px rgba(99,102,241,0.6);
+}
+
+/* ---------- BUTTON ---------- */
+
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #6366f1, #9333ea);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(99,102,241,0.5);
+}
+
+.login-container button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(147,51,234,0.6);
+}
+
+/* ---------- ERROR TEXT ---------- */
+
+#error {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #f87171;
+    text-align: center;
+}/* ---------- GLOBAL RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 20%, #6366f1, #0f172a 60%);
+}
+
+/* ---------- ANIMATED BACKGROUND LAYERS ---------- */
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(147,51,234,0.4), transparent 70%);
+    top: -150px;
+    right: -150px;
+    animation: float 6s ease-in-out infinite;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(79,70,229,0.4), transparent 70%);
+    bottom: -120px;
+    left: -120px;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(25px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ---------- LOGIN CARD ---------- */
+
+.login-container {
+    position: relative;
+    width: 380px;
+    padding: 45px 40px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow:
+            0 15px 40px rgba(0,0,0,0.5),
+            inset 0 0 30px rgba(255,255,255,0.05);
+    color: white;
+    z-index: 10;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.login-container:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+            0 25px 60px rgba(0,0,0,0.6),
+            inset 0 0 40px rgba(255,255,255,0.08);
+}
+
+/* ---------- HEADING ---------- */
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* ---------- INPUT FIELDS ---------- */
+
+.login-container input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.login-container input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.login-container input:focus {
+    border: 1px solid #6366f1;
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 0 10px rgba(99,102,241,0.6);
+}
+
+/* ---------- BUTTON ---------- */
+
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #6366f1, #9333ea);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(99,102,241,0.5);
+}
+
+.login-container button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(147,51,234,0.6);
+}
+
+/* ---------- ERROR TEXT ---------- */
+
+#error {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #f87171;
+    text-align: center;
+}

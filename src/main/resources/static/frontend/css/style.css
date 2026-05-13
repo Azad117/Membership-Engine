@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* --- DEPRECATED: DO NOT USE FOR PAGE LAYOUTS --- */
+/* This file now ONLY holds true global utilities like typography, resets, and the toast system. */
+/* Do NOT put background colors, navigation bars, or layout grids here as they conflict between pages. */
+
+:root {
+    /* Classic Color Palette */
+    --primary: #0056b3;
+    /* Classic Deep Blue */
+    --primary-hover: #004494;
+    --background: #f8f9fa;
+    /* Classic Light Gray / Off-white */
+    --surface: #ffffff;
+    /* Pure White Cards */
+    --text-primary: #212529;
+    /* Dark Gray Text */
+    --text-secondary: #6c757d;
+    --success: #28a745;
+    --error: #dc3545;
+    --border: #dee2e6;
+    --radius: 4px;
+    /* Classic sharp/slight rounded corners instead of extreme pill shapes */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* Toast Notifications (Keep Global Because JS fires them from anywhere) */
+#toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    padding: 14px 24px;
+    border-radius: var(--radius);
+    color: white;
+    font-weight: 500;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    animation: slideInRight 0.4s ease forwards;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toast.success {
+    background: var(--success);
+}
+
+.toast.error {
+    background: var(--error);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

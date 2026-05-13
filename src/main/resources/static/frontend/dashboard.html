@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Membership Engine</title>
+    <!-- True Global Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Inner Layout Styles -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-wrapper">
+
+        <!-- Classic Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                MemberEngine
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="active">Dashboard</a>
+                <a href="premium-articles.html">Articles</a>
+                <a href="support-portal.html">Support</a>
+                <a href="mentorship.html">Mentorship</a>
+                <a href="upgrade.html">Upgrade Plan</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn-block btn-sm-secondary">Log Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="top-navbar">
+                <div></div> <!-- Spacer -->
+                <div class="user-profile-badge">
+                    <span>User:</span> <strong id="userNameLabel">Loading...</strong>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- Welcome Banner -->
+                <div class="info-card" style="margin-bottom: 2rem; border-left: 4px solid #007bff;">
+                    <h2 class="page-title" style="border: none; margin-bottom: 0.5rem; font-size: 1.75rem;">Welcome
+                        back, <span id="welcomeNameLabel">Member</span>! 👋</h2>
+                    <p style="color: #6c757d;">Your current plan: <strong id="subscriptionInfo"
+                            style="color: #212529;">Loading...</strong>. Let's get things done today.</p>
+                </div>
+
+                <!-- Stats Row -->
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div class="info-card" style="text-align: center; padding: 1.5rem;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #007bff;">12</div>
+                        <div style="color: #6c757d; font-size: 0.9rem;">Articles Read</div>
+                    </div>
+                    <div class="info-card" style="text-align: center; padding: 1.5rem;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #007bff;">3</div>
+                        <div style="color: #6c757d; font-size: 0.9rem;">Support Tickets</div>
+                    </div>
+                    <div class="info-card" style="text-align: center; padding: 1.5rem;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #007bff;">7</div>
+                        <div style="color: #6c757d; font-size: 0.9rem;">Days Active</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <!-- Main Activities / Quick Actions -->
+                    <div>
+                        <h3 style="margin-bottom: 1rem; color: #212529;">Quick Access</h3>
+                        <div class="grid-cards" style="grid-template-columns: 1fr;">
+                            <div id="articlesCard" class="info-card" style="cursor: pointer; transition: transform 0.2s;"
+                                onclick="window.location.href='premium-articles.html'"
+                                onmouseover="this.style.transform='translateY(-3px)'; this.style.borderColor='#80bdff';"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='';">
+                                <h4 style="margin-bottom: 0.25rem;">📰 Read Premium Articles</h4>
+                                <p style="font-size: 0.9rem; color: #6c757d; margin: 0;">Access the latest guides and
+                                    architectural patterns.</p>
+                            </div>
+                            <div id="supportCard" class="info-card" style="cursor: pointer; transition: transform 0.2s;"
+                                onclick="window.location.href='support-portal.html'"
+                                onmouseover="this.style.transform='translateY(-3px)'; this.style.borderColor='#80bdff';"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='';">
+                                <h4 style="margin-bottom: 0.25rem;">🎧 Priority Support Ticket</h4>
+                                <p style="font-size: 0.9rem; color: #6c757d; margin: 0;">File a ticket to get assistance
+                                    from our engineers.</p>
+                            </div>
+                            <div id="mentorshipCard" class="info-card" style="cursor: pointer; transition: transform 0.2s;"
+                                onclick="window.location.href='mentorship.html'"
+                                onmouseover="this.style.transform='translateY(-3px)'; this.style.borderColor='#80bdff';"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='';">
+                                <h4 style="margin-bottom: 0.25rem;">🧑‍🏫 1-on-1 Mentorship</h4>
+                                <p style="font-size: 0.9rem; color: #6c757d; margin: 0;">Schedule your architectural
+                                    review session.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity Sidebar -->
+                    <div>
+                        <h3 style="margin-bottom: 1rem; color: #212529;">Recent Activity</h3>
+                        <div class="info-card" style="padding: 1.5rem;">
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li
+                                    style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #f1f3f5;">
+                                    <div style="font-size: 0.85rem; color: #adb5bd; margin-bottom: 0.25rem;">2 hours ago
+                                    </div>
+                                    <div style="font-size: 0.95rem; color: #495057;">Read <em>Spring Boot Performance
+                                            Tuning</em></div>
+                                </li>
+                                <li
+                                    style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #f1f3f5;">
+                                    <div style="font-size: 0.85rem; color: #adb5bd; margin-bottom: 0.25rem;">Yesterday
+                                    </div>
+                                    <div style="font-size: 0.95rem; color: #495057;">Completed security configuration
+                                        update.</div>
+                                </li>
+                                <li>
+                                    <div style="font-size: 0.85rem; color: #adb5bd; margin-bottom: 0.25rem;">3 days ago
+                                    </div>
+                                    <div style="font-size: 0.95rem; color: #495057;">Logged in from new device
+                                        <em>(Windows/Chrome)</em></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- UI TOAST CONTAINER (Required globally) -->
+    <div id="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof loadDashboard === 'function') {
+                loadDashboard();
+            }
+        });
+    </script>
+</body>
+
+</html>

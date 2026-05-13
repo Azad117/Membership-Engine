@@ -1,0 +1,28 @@
+/* enterprise.css */
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+.enterprise-container {
+    padding: 70px;
+}
+
+.enterprise-box {
+    background: #1e293b;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+}
+
+.enterprise-box h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.enterprise-box p {
+    color: #94a3b8;
+}

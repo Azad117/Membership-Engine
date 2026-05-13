@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Engine | Premium Access</title>
+    <!-- Use V2 Global Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Add new Landing Page specific styles -->
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+
+<body class="landing-page">
+
+    <!-- Top Navigation for Public Visitors -->
+    <nav class="glass floating-nav">
+        <div class="logo" style="font-weight: 800; font-size: 1.5rem; letter-spacing: -0.5px;">
+            <span style="color: var(--primary);">Member</span>Engine.
+        </div>
+        <div class="nav-links">
+            <a href="#features"
+                style="color: var(--text-secondary); text-decoration: none; font-weight: 500;">Features</a>
+            <a href="#pricing"
+                style="color: var(--text-secondary); text-decoration: none; font-weight: 500; margin-left: 20px;">Pricing</a>
+        </div>
+        <div class="auth-buttons">
+            <button class="secondary" onclick="window.location.href='login.html'" style="margin-right: 10px;">Log
+                In</button>
+            <button onclick="window.location.href='login.html'">Get Started</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="glow-orb" style="top: -20%; left: 10%; width: 50vw; height: 50vw;"></div>
+                <div class="glow-orb"
+                    style="bottom: -20%; right: 10%; width: 40vw; height: 40vw; background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);">
+                </div>
+
+                <span class="badge"
+                    style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 20px; color: var(--text-secondary); margin-bottom: 2rem; display: inline-block;">
+                    🚀 V2.0 Now Live
+                </span>
+
+                <h1 class="hero-title">Unlock Premium <br><span class="gradient-text">Creator Content.</span></h1>
+
+                <p class="hero-subtitle">
+                    Join thousands of professionals scaling their knowledge. Get exclusive access to articles, raw
+                    resources, and 1-on-1 mentorship.
+                </p>
+
+                <div class="hero-cta" style="margin-top: 3rem; display: flex; gap: 1rem; justify-content: center;">
+                    <button onclick="window.location.href='login.html'"
+                        style="padding: 16px 32px; font-size: 1.1rem;">Start Free Trial</button>
+                    <button class="secondary"
+                        onclick="document.getElementById('pricing').scrollIntoView({behavior: 'smooth'})"
+                        style="padding: 16px 32px; font-size: 1.1rem;">View Pricing</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Showcase -->
+        <section id="features" class="features-section">
+            <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 4rem 2rem;">
+                <h2 style="text-align: center; margin-bottom: 4rem; font-size: 2.5rem;">Everything you need to succeed
+                </h2>
+
+                <div class="feature-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div class="glass landing-feature-card">
+                        <div class="icon-wrapper">📰</div>
+                        <h3>Exclusive Articles</h3>
+                        <p style="color: var(--text-secondary);">Deep-dive tutorials and industry insights unpublished
+                            anywhere else.</p>
+                    </div>
+                    <div class="glass landing-feature-card">
+                        <div class="icon-wrapper">🎧</div>
+                        <h3>Priority Support</h3>
+                        <p style="color: var(--text-secondary);">Skip the line. Get your questions answered by our core
+                            engineering team.</p>
+                    </div>
+                    <div class="glass landing-feature-card">
+                        <div class="icon-wrapper">🧑‍🏫</div>
+                        <h3>1-on-1 Mentorship</h3>
+                        <p style="color: var(--text-secondary);">Book private sessions via video call to architect your
+                            next big project.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Preview -->
+        <section id="pricing" class="pricing-preview"
+            style="padding: 6rem 2rem; text-align: center; background: rgba(255,255,255,0.02);">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Simple, transparent pricing</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 4rem;">Start for free, upgrade when you need more
+                power.</p>
+
+            <div
+                style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; max-width: 1200px; margin: 0 auto;">
+                <!-- Pricing Cards Copied from upgrade.html for consistency but without functionality -->
+                <div class="plan-card glass">
+                    <h3>Starter</h3>
+                    <div class="price">$0<span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>Basic Access</li>
+                        <li>Community Forum</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card glass premium-highlight highlight">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3>Premium</h3>
+                    <div class="price">$29<span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>All Starter Features</li>
+                        <li>Exclusive Articles</li>
+                        <li>Priority Support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="window.location.href='login.html'"
+                style="margin-top: 4rem; width: auto; padding: 16px 48px;">
+                Create Your Account
+            </button>
+        </section>
+
+    </main>
+
+    <footer
+        style="padding: 4rem 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-secondary);">
+        <p>&copy; 2024 Membership Engine. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

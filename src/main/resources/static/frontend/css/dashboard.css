@@ -1,0 +1,210 @@
+/* dashboard.css - Specific to inner dashboard layouts */
+.dashboard-page {
+    background-color: #f8f9fa;
+    /* Classic light background */
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Classic Styling */
+.sidebar {
+    width: 250px;
+    background-color: #343a40;
+    /* Classic dark sidebar */
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-brand {
+    padding: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 1px solid #4b545c;
+    background-color: #212529;
+    /* Slightly darker header */
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-nav a {
+    padding: 1rem 1.5rem;
+    color: #c2c7d0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background-color: #495057;
+    color: #fff;
+    border-left-color: #007bff;
+    /* Primary highlight */
+}
+
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid #4b545c;
+}
+
+/* Main Content Area */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Top Navigation Bar inside Main Content */
+.top-navbar {
+    background-color: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-profile-badge {
+    background-color: #e9ecef;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-profile-badge strong {
+    color: #007bff;
+}
+
+/* Dashboard Content Formatting */
+.content-wrapper {
+    padding: 2rem;
+    max-width: 1200px;
+}
+
+.page-title {
+    margin-bottom: 1.5rem;
+    color: #212529;
+    font-weight: 400;
+    font-size: 1.75rem;
+}
+
+/* Stats Cards / Feature Grid inside Dashboard */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.info-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.info-card.locked {
+    opacity: 0.7;
+    background: #f8f9fa;
+    border-color: #dee2e6;
+}
+
+.info-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 0.5rem;
+}
+
+.info-card-text {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+}
+
+.btn-sm-primary {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-sm-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-sm-secondary {
+    background-color: #6c757d;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-sm-secondary:hover {
+    background-color: #5a6268;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* Utility Badges */
+.badge-tier {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background-color: #28a745;
+    color: #fff;
+}
+
+.badge-tier.expired {
+    background-color: #dc3545;
+}
+
+/* Classic generic button overrides for inner pages */
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}

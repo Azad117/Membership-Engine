@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upgrade Plan</title>
+    <link rel="stylesheet" href="css/upgrade.css">
+</head>
+<body onload="loadUpgradePage()">
+
+<div class="upgrade-container">
+
+    <h1>Choose Your Plan</h1>
+
+    <div class="pricing-grid">
+
+        <div class="plan-card">
+            <h3>FREE</h3>
+            <p>₹0 / month</p>
+            <button id="freeBtn" disabled>Current Plan</button>
+        </div>
+
+        <div class="plan-card premium">
+            <h3>PREMIUM</h3>
+            <p>&#8377;499 / month</p>
+            <button id="premiumBtn" onclick="upgrade('PREMIUM')">Upgrade</button>
+        </div>
+
+        <div class="plan-card enterprise">
+            <h3>ENTERPRISE</h3>
+            <p>₹1999 / month</p>
+            <button id="enterpriseBtn" onclick="upgrade('ENTERPRISE')">Upgrade</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

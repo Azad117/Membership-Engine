@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body onload="loadDashboard()">
+
+<div class="sidebar">
+    <h2>Membership</h2>
+    <ul>
+        <li onclick="loadDashboard()">Dashboard</li>
+        <li onclick="goToUpgrade()">Upgrade Plan</li>
+        <li onclick="logout()">Logout</li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>Welcome Back</h1>
+        <p id="heroSubText"></p>
+    </div>
+
+    <!-- PLAN STATUS -->
+    <div class="plan-card">
+        <div>
+            <h3>Your Current Plan</h3>
+            <p id="subscriptionInfo"></p>
+        </div>
+        <button onclick="goToUpgrade()">Upgrade</button>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="section">
+        <h2>Available Features</h2>
+        <div class="features-grid" id="featuresGrid"></div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#3b82f6,#9333ea);
+    color:white;
+}
+
+.upgrade-container{
+    text-align:center;
+    padding:80px 20px;
+}
+
+/* GRID FOR CARDS */
+.pricing-grid{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    align-items:stretch;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+/* PLAN CARD */
+.plan-card{
+    width:260px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-radius:18px;
+    padding:35px 25px;
+    text-align:center;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* HOVER EFFECT */
+.plan-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* PLAN TITLE */
+.plan-card h3{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+/* PRICE */
+.plan-card p{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+/* BUTTON */
+.plan-card button{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:white;
+    color:#3b82f6;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.plan-card button:hover{
+    background:#e5e7eb;
+}
+
+/* DISABLED BUTTON */
+.plan-card button:disabled{
+    background:#9ca3af;
+    color:white;
+    cursor:not-allowed;
+}
+
+/* PREMIUM HIGHLIGHT */
+.premium{
+    border:2px solid #facc15;
+}
+
+/* ENTERPRISE HIGHLIGHT */
+.enterprise{
+    border:2px solid #22c55e;
+}

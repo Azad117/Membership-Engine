@@ -1,0 +1,41 @@
+/* premium.css */
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: white;
+}
+
+.premium-container {
+    padding: 80px;
+    text-align: center;
+}
+
+.premium-box {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    display: inline-block;
+}
+
+.premium-box h1 {
+    font-size: 36px;
+}
+
+.premium-box p {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.premium-box button {
+    margin-top: 30px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    background: white;
+    color: #8b5cf6;
+    cursor: pointer;
+}
